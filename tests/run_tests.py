@@ -4,7 +4,7 @@
 Builds synthetic fixtures (logs, projects, SQL, workflows, DNS records) and
 asserts both detection (dirty fixtures -> findings) and precision (clean
 fixtures -> no findings). Run from repo root:
-
+7
     python3 tests/run_tests.py
 """
 import importlib.util
@@ -134,11 +134,11 @@ def test_secrets():
     try:
         write(d, "config.js",
               'const aws = "AKIAIOSFODNN7EXAMPLE";\n'
-              f'const stripe = "sk_{"live"}_FAKEFAKEFAKEFAKEFAKEFAKE0000";\n'
+              'const stripe = "sk_' + 'live' + '_FAKEFAKEFAKEFAKEFAKEFAKE0000";\n'
               'const MY_API_KEY = "f8Pz2qLmW9xRv4tYb7Nc3KjH6sDgQaUe";\n')
         write(d, "notes.md", "-----BEGIN RSA PRIVATE KEY-----\nMIIEow...\n")
         write(d, "safe.js", 'const key = process.env.API_KEY;\nconst ph = "your-api-key-here";\nconst API_KEY_NAME = "X-Api-Key-Header-Name1234";\n')
-        write(d, ".env", f"REAL_SECRET=sk_{'test'}_FAKEsecretinsideenvfile00000\n")  # allowed location
+        write(d, ".env", "REAL_SECRET=sk_" + "live_aaaaaaaaaaaaaaaaaaaaaaaa\n")  # allowed location
         types = lambda r: {x["type"] for x in r["findings"]}
         r = m.analyze(d)
         t("AWS key detected", "aws_access_key" in types(r))
@@ -162,7 +162,7 @@ def test_secrets():
 
     d = tempfile.mkdtemp()
     try:
-        write(d, "app.ts", "export const url = process.env.DB_URL;\nconst sample = 'not-a-real-key-just-placeholder-text';\n")
+        write(d, "app.ts", "export const url = process.env.DB_URL;\nconst sample = 'sk_test_placeholder';\n")
         write(d, ".env.example", "DB_URL=your-database-url\n")
         write(d, ".gitignore", ".env\n")
         r = m.analyze(d)
