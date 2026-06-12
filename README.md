@@ -1,6 +1,6 @@
-# deploy-preflight
+# shipsafe
 
-**The deploy-safety gate for Claude Code — catch the failures that take production down, before you ship.** Exposed databases from missing Row Level Security, irreversible migrations that can't be rolled back, secrets committed to the repo, DNS cutovers that black-hole your domain, CORS holes that leak authenticated requests. deploy-preflight statically analyzes your project for these *before* you push.
+**The deploy-safety gate for Claude Code — catch the failures that take production down, before you ship.** Exposed databases from missing Row Level Security, irreversible migrations that can't be rolled back, secrets committed to the repo, DNS cutovers that black-hole your domain, CORS holes that leak authenticated requests. shipsafe statically analyzes your project for these *before* you push.
 
 This isn't a general dev-productivity pack. It's focused on one thing: the specific mistakes that turn a deploy into an outage or a breach. Several of these checks — Supabase RLS auditing, migration reversibility, DNS cutover validation, CORS credential leaks — aren't covered by any other Claude skill that exists today.
 
@@ -8,7 +8,7 @@ This isn't a general dev-productivity pack. It's focused on one thing: the speci
 
 ## Why this exists
 
-Most deploy tooling for Claude Code operates *after* the failure — it fetches logs from your account to explain what already broke. deploy-preflight is the other half: deterministic checks that run on the repo itself, the way a linter does, to stop the preventable failures from happening at all.
+Most deploy tooling for Claude Code operates *after* the failure — it fetches logs from your account to explain what already broke. shipsafe is the other half: deterministic checks that run on the repo itself, the way a linter does, to stop the preventable failures from happening at all.
 
 And it deliberately covers the failures the rest of the ecosystem skips. There are good productivity packs for commits, changelogs, and general linting. There was no focused gate for *deploy-time safety* — the database left world-readable because RLS was never enabled, the `DROP COLUMN` that can't be undone, the `service_role` key shipped in a client bundle. That's the gap this fills.
 
@@ -80,7 +80,7 @@ Two kinds of adjacent tools exist, and this fits between them:
 
 **Live deploy tools** (the official Vercel plugin, log-fetching skills) operate against your account after a failure. Use those to debug what already broke; use this to prevent what's preventable.
 
-**Productivity skill packs** — most relevantly [pluginpool](https://github.com/mturac), which ships ten stdlib-only Claude plugins (commit-narrator, changelog-forge, env-lint, secret-guard, deps-doctor, and more). pluginpool is excellent for everyday developer workflow. The overlap with deploy-preflight is narrow and intentional: a handful of checks (env, secrets, deps) appear in both, but pluginpool's focus is git/workflow productivity, while deploy-preflight is focused entirely on deploy-time safety — and covers RLS auditing, migration reversibility, DNS cutover, CORS credential leaks, and CI exfiltration that general packs don't. If you want both convenience and a deploy gate, run both; they don't conflict.
+**Productivity skill packs** — most relevantly [pluginpool](https://github.com/mturac), which ships ten stdlib-only Claude plugins (commit-narrator, changelog-forge, env-lint, secret-guard, deps-doctor, and more). pluginpool is excellent for everyday developer workflow. The overlap with shipsafe is narrow and intentional: a handful of checks (env, secrets, deps) appear in both, but pluginpool's focus is git/workflow productivity, while shipsafe is focused entirely on deploy-time safety — and covers RLS auditing, migration reversibility, DNS cutover, CORS credential leaks, and CI exfiltration that general packs don't. If you want both convenience and a deploy gate, run both; they don't conflict.
 
 ## Disclaimer
 

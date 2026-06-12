@@ -5,19 +5,19 @@ Total time: ~25 minutes. Do steps 1–3 today; 4–6 can follow within the week.
 ## 1. Push to GitHub (5 min)
 
 ```bash
-cd deploy-preflight
+cd shipsafe
 git init
 git add .
-git commit -m "deploy-preflight v0.1.0 — 10 offline deploy-safety skills, 105 tests"
+git commit -m "shipsafe v0.1.0 — 10 offline deploy-safety skills, 105 tests"
 ```
 
 Create the repo (either):
 ```bash
 # with GitHub CLI:
-gh repo create deploy-preflight --public --source=. --push \
+gh repo create shipsafe --public --source=. --push \
   --description "Offline deploy-safety skills for Claude Code. Zero credentials, zero network, zero dependencies."
-# or manually: github.com/new → name: deploy-preflight → public → then:
-git remote add origin https://github.com/<YOUR_USERNAME>/deploy-preflight.git
+# or manually: github.com/new → name: shipsafe → public → then:
+git remote add origin https://github.com/<YOUR_USERNAME>/shipsafe.git
 git branch -M main
 git push -u origin main
 ```
@@ -38,7 +38,7 @@ On GitHub → Releases → Draft new release → choose v0.1.0 → paste the ski
 
 In any project with Claude Code:
 ```bash
-mkdir -p .claude/skills && cp -r /path/to/deploy-preflight/skills/* .claude/skills/
+mkdir -p .claude/skills && cp -r /path/to/shipsafe/skills/* .claude/skills/
 ```
 Open Claude Code, ask: "is this project ready to deploy?" — confirm it triggers rollback-readiness. If it doesn't trigger, the descriptions need another pass; file yourself an issue.
 
@@ -49,7 +49,7 @@ Each is a small PR or form. Submit to, in priority order:
 2. **claude.com/plugins** ecosystem / marketplace repos — check current submission process in each repo's CONTRIBUTING.
 3. **awesome-skills / claudemarketplaces.com** style directories — most have a submit form; emphasize the trust angle: *no network, no credentials, no install*.
 
-One-liner to reuse: "deploy-preflight — 10 offline deploy-safety skills (env drift, secrets, migrations, CORS, CI, DNS). Stdlib-only Python, zero credentials, 105 tests."
+One-liner to reuse: "shipsafe — 10 offline deploy-safety skills (env drift, secrets, migrations, CORS, CI, DNS). Stdlib-only Python, zero credentials, 105 tests."
 
 ## 5. The launch post (one, not five)
 

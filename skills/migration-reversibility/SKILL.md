@@ -5,7 +5,7 @@ description: Check SQL migration files for irreversible or deploy-breaking opera
 
 # migration-reversibility
 
-Part of **deploy-preflight** — offline deploy-safety skills. Every script is stdlib-only Python 3.8+; nothing leaves the machine.
+Part of **shipsafe** — offline deploy-safety skills. Every script is stdlib-only Python 3.8+; nothing leaves the machine.
 
 ```bash
 python3 scripts/check_migrations.py <migrations_dir_or_file> [--json]

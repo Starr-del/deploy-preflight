@@ -5,7 +5,7 @@ description: Scan a repository for committed secrets, API keys, tokens, and priv
 
 # secret-preflight
 
-Part of **deploy-preflight** — offline deploy-safety skills. Every script is stdlib-only Python 3.8+; nothing leaves the machine.
+Part of **shipsafe** — offline deploy-safety skills. Every script is stdlib-only Python 3.8+; nothing leaves the machine.
 
 ```bash
 python3 scripts/scan_secrets.py <project_root> [--json]

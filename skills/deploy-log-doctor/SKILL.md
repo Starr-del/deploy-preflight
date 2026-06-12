@@ -5,7 +5,7 @@ description: Diagnose failed build and deploy logs from Vercel, Netlify, Cloudfl
 
 # deploy-log-doctor
 
-Part of **deploy-preflight** — offline deploy-safety skills. Every script is stdlib-only Python 3.8+; nothing leaves the machine.
+Part of **shipsafe** — offline deploy-safety skills. Every script is stdlib-only Python 3.8+; nothing leaves the machine.
 
 Run the classifier on the log first, then interpret:
 

@@ -5,7 +5,7 @@ description: Generate the exact DNS records for pointing a custom domain at Verc
 
 # dns-cutover
 
-Part of **deploy-preflight** — offline deploy-safety skills. Every script is stdlib-only Python 3.8+; nothing leaves the machine.
+Part of **shipsafe** — offline deploy-safety skills. Every script is stdlib-only Python 3.8+; nothing leaves the machine.
 
 Two modes:
 

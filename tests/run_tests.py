@@ -4,7 +4,7 @@
 Builds synthetic fixtures (logs, projects, SQL, workflows, DNS records) and
 asserts both detection (dirty fixtures -> findings) and precision (clean
 fixtures -> no findings). Run from repo root:
-7
+
     python3 tests/run_tests.py
 """
 import importlib.util
